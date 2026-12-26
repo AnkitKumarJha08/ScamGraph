@@ -1,0 +1,2 @@
+
+"""ScamGraph API route package."""

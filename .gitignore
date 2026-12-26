@@ -1,0 +1,32 @@
+# macOS / OS
+.DS_Store
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Python / Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local Databases & Large Exports
+*.db
+*.sqlite3
+backend/all_100244_scam_websites.*
+backend/all_scam_websites.*
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+npm-debug.log*
+
+# Logs
+*.log

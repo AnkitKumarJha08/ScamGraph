@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: scamgraph-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: scamgraph
+      POSTGRES_USER: scamgraph
+      POSTGRES_PASSWORD: scamgraph_dev_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - scamgraph_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scamgraph -d scamgraph"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  neo4j:
+    image: neo4j:5-community
+    container_name: scamgraph-neo4j
+    restart: unless-stopped
+    environment:
+      NEO4J_AUTH: neo4j/scamgraph123
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    volumes:
+      - scamgraph_neo4j_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:7474 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  scamgraph_pgdata:
+  scamgraph_neo4j_data:

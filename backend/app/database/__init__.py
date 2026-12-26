@@ -1,0 +1,2 @@
+
+"""ScamGraph database package."""
